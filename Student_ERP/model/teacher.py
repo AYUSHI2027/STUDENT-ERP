@@ -19,4 +19,8 @@ class Teacher(Person):
         print("this is a teacher")
 
     def showTeacherAge(self):
+        print("This is teacher age")
+
+    def showTeacherSalary(self):
+        print("Teacher slaary")
         print("This is teacher Age Fast")
