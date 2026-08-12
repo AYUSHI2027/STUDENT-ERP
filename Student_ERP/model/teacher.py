@@ -15,5 +15,5 @@ class Teacher(Person):
     def set_salary(self, salary):
         self.__salary = salary
 
-    def displayTeacher(self):
+    def ShowTeacherName(self):
         print("this is a teacher")
