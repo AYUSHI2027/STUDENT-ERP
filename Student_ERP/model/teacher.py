@@ -17,3 +17,6 @@ class Teacher(Person):
 
     def ShowTeacherName(self):
         print("this is a teacher")
+
+    def showTeacherAge(self):
+        print("This is teacher age")
