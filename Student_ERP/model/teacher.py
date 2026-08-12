@@ -1,6 +1,6 @@
 from person import Person
 class Teacher(Person):
-    def __init__(self, id, name, age, subject, salary): 
+    def __init__(self, id, name, age, salary, subject = 0): 
         super().__init__(id, name, age)
         self.__subject = subject
         self.__salary = salary
@@ -19,4 +19,4 @@ class Teacher(Person):
         print("this is a teacher")
 
     def showTeacherAge(self):
-        print("This is teacher age")
+        print("This is teacher Age Fast")
