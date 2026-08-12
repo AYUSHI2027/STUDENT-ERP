@@ -2,6 +2,8 @@ from services.student_service import StudentService
 from services.teacher_service import TeacherService
 from services.course_service import CourseService
 from model.student import Student
+from model.teacher import Teacher
+from model.course import Course
 class Menu:
     def __init__(self):
         self.student = StudentService()
@@ -40,7 +42,7 @@ class Menu:
         print("2. UPDATE STUDENT")
         print("3. DELETE STUDENT")
         print("4. SEARCH STUDENT")
-        option = int(input("Enter you choice.."))
+        option = int(input("Enter you choice: "))
         match option:
             case 1:
                 id = int(input("Enter ID: "))
@@ -53,22 +55,43 @@ class Menu:
                 pass
             case 3:
                 id = int(input("Enter ID: "))
+                s = Student(id)
+                self.student.remove_student(s)
                 
                 
             case 4:
                 id = int(input("Enter ID: "))
+                s = Student(id)
+                self.student.search_student(s)
     def teacher_management(self):
         print("1. ADD TEACHER")
         print("2. ASSIGN COURSE")
         option = int(input("Enter you choice.."))
         match option:
             case 1:
-                pass
+                id = int(input("Enter Teacher ID: "))
+                name = input("Enter Name:")
+                age = int(input("Enter Age: "))
+                salary = int(input("Enter Salary: "))
+                t = Teacher(id, name, age, salary)
+                self.teacher.add_teacher(t)
             case 2:
-                pass
+                id = int(input("Enter Teacher ID: "))
+                sub_id = int(input("Enter Course ID: "))
+                sub_name = input("Enter Subject Name: ")
+                course = Course(id, sub_id, sub_name)
+                self.course.add_courses(course)
+
     def course_management(self):
         print("1. ADD COURSE")
         print("2. ENROLL STUDENT")
+        # option = int(input("Enter you choice.."))
+        #         match option:
+        #             case 1:
+        # sub_id = int(input("Enter Course ID: "))
+        #                 sub_name = input("Enter Subject Name: ")
+        #                 course = Course(id, sub_id, sub_name)
+        #                 self.course.add_courses(course)
 
     def fee_management(self):
         print("1. PAY FEES")
