@@ -9,7 +9,7 @@ class StudentService:
        if stud is not None:
            DataBase.delete_student(stud)
        
-    def display_student():
+    def display_student(self):
         for student in DataBase.get_student():
             student.display_Student()
 
@@ -19,6 +19,21 @@ class StudentService:
             if student_id == student.get_id():
                 return student
         return None
+
+    def update_student(self, student_id, new_student):
+        old_student = self.search_student(student_id)
+        DataBase.update_student(student_id, new_student, old_student)
+
+    def assign_course(self, student, course):
+        student.set_course(course)
+        print("Course Assigned Successfully!")
+
+        
+        
+
+
+       
+        
 
 
 

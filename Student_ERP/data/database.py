@@ -23,8 +23,10 @@ class DataBase:
     def delete_student(cls, student):
         cls.__student.remove(student)
     @classmethod
-    def update_student(cls, student):
-        cls.__student.append(student)
+    def update_student(cls, student_id, new_student, old_student):
+        cls.__student.remove(old_student)
+        l = len(cls.__student)
+        cls.__student.insert(l-1, new_student)
 
     @classmethod
     def add_teacher(cls, teacher):

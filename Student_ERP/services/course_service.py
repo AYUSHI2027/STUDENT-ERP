@@ -9,13 +9,14 @@ class CourseService:
        if subject is not None:
            DataBase.delete_courses(subject)
        
-    def display_courses():
+    def display_courses(self):
+        print("\n------ DISPLAY COURSE ------")
         for course in DataBase.get_course():
-            course.display_Student()
+            course.display_details()
 
         
     def search_course(self, course_id):
-        for course in DataBase.get_student():
+        for course in DataBase.get_course():
             if course_id == course.get_id():
                 return course
         return None

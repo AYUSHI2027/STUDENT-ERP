@@ -1,74 +1,135 @@
 from services.student_service import StudentService
 from services.teacher_service import TeacherService
 from services.course_service import CourseService
+from services.fees_service import FeesService
+from services.attendance_service import AttendanceService
+from services.notification_service import NotificationService
+from services.result_service import ResultService
+
 from model.student import Student
 from model.teacher import Teacher
 from model.course import Course
+from model.fees import Fees
+from model.attendance import Attendance
+from model.notification import Notification
+from model.result import Result
+
+
 class Menu:
     def __init__(self):
         self.student = StudentService()
         self.teacher = TeacherService()
         self.course = CourseService()
+        self.fees = FeesService
+        self.attendance = AttendanceService
+        self.notification = NotificationService
+        self.result = ResultService
         
     def main_menu(self):
-        print("STUDENT ERP".center(122, "="))
-        print("1. STUDENT MANAGEMENT")
-        print("2. TEACHER MANAGEMENT")
-        print("3. COURSE MANAGEMENT")
-        print("4. FEE MANAGEMENT")
-        print("5. ATTENDENCE")
-        print("6. RESULTS")
-        print("7. REPORTS")
+        while True:
+            print("STUDENT ERP".center(122, "="))
+            print("1. STUDENT MANAGEMENT")
+            print("2. TEACHER MANAGEMENT")
+            print("3. COURSE MANAGEMENT")
+            print("4. FEE MANAGEMENT")
+            print("5. ATTENDANCE")
+            print("6. RESULTS")
+            print("7. NOTIFICATIONS")
 
-        choice = int(input("Enter you choice.."))
-        match choice:
-            case 1:
-                self.student_management()            
-            case 2:
-                self.teacher_management()
-            case 3:
-                self.course_management()
-            case 4:
-                self.fee_management()
-            case 5:
-                self.attendence()
-            case 6:
-                self.results()
-            case 7:
-                self.reports()
+            choice = int(input("Enter you choice: "))
+            match choice:
+                case 1:
+                    self.student_management()            
+                case 2:
+                    self.teacher_management()
+                case 3:
+                    self.course_management()
+                case 4:
+                    self.fee_management()
+                case 5:
+                    self.attendance()
+                case 6:
+                    self.results()
+                case 7:
+                    self.notifications()
 
     def student_management(self):
         print("1. ADD STUDENT")
         print("2. UPDATE STUDENT")
-        print("3. DELETE STUDENT")
+        print("3. REMOVE STUDENT")
         print("4. SEARCH STUDENT")
+        print("5. DISPLAY STUDENT")
+        print("6. ASSIGN COURSE")
         option = int(input("Enter you choice: "))
         match option:
             case 1:
+                print("------ ADD STUDENT ------")
                 id = int(input("Enter ID: "))
-                name = input("Enter Name:")
-                age = int(input("Enter age: "))
-                s = Student(id, name, age)
+                name = input("Enter NAME:")
+                age = int(input("Enter AGE: "))
+                standard = input("Enter STANDARD: ")
+                s = Student(id, name, age, standard)
                 self.student.add_student(s)
         
             case 2:
-                pass
+                print("------ UPDATE STUDENT ------")
+                id = int(input("ENTER ID: "))
+                change = input("What needs to be updated (name/ age/ standard): ")
+                name = ""
+                age = 0
+                standard = 0
+                try:
+                    if change == "name" or change == "n":
+                        name = input("Enter new name: ")
+                    elif change == "age" or change == "a":
+                        age = int(input("Enter new age: "))
+                    elif change == "standard" or change == "s":
+                        standard = int(input("Enter new Standard: "))
+
+                except Exception:
+                    print("INVALID CHOICE")
+                
+                
+
+                s = Student(id, name, age, standard)
+                self.student.update_student(id, s)
+
             case 3:
+                print("------ REMOVE STUDENT ------")
                 id = int(input("Enter ID: "))
-                s = Student(id)
-                self.student.remove_student(s)
+                self.student.remove_student(id)
+                print("STUDENT REMOVED SUCCESSFULLY")
                 
                 
             case 4:
-                id = int(input("Enter ID: "))
-                s = Student(id)
-                self.student.search_student(s)
+                print("------ SEARCH STUDENT ------")
+                id = int(input("Enter STUDENT ID: "))
+                a = self.student.search_student(id)
+                a.display_Student()
+                
+
+            case 5:
+                #print("------ DISPLAY STUDENT ------")
+                self.student.display_student()
+            case 6:
+                print("------ ASSIGN COURSE ------")
+                stud_id = int(input("Enter Student Id: "))
+                course_id = int(input("Enter Course ID: "))
+                student = self.student.search_student(stud_id)
+                course = self.course.search_course(course_id)
+
+                self.student.assign_course(student,course)
+                
     def teacher_management(self):
         print("1. ADD TEACHER")
-        print("2. ASSIGN COURSE")
+        print("2. DISPLAY TEACHER DETAILS")
+        print("3. ASSIGN COURSE")
+        print("4. REMOVE TEACHER")
+
         option = int(input("Enter you choice.."))
         match option:
             case 1:
+                print("------ ADD TEACHER ------")
                 id = int(input("Enter Teacher ID: "))
                 name = input("Enter Name:")
                 age = int(input("Enter Age: "))
@@ -76,42 +137,115 @@ class Menu:
                 t = Teacher(id, name, age, salary)
                 self.teacher.add_teacher(t)
             case 2:
-                id = int(input("Enter Teacher ID: "))
-                sub_id = int(input("Enter Course ID: "))
-                sub_name = input("Enter Subject Name: ")
-                course = Course(id, sub_id, sub_name)
-                self.course.add_courses(course)
+                print("------ DISPLAY TEACHER DETAILS ------")
+                self.teacher.display_teacher()
+
+            case 3:
+                print("------ ASSIGN COURSE ------")
+                tec_id = int(input("Enter Teacher Id: "))
+                course_id = int(input("Enter Course ID: "))
+                teacher = self.teacher.search_teacher(tec_id)
+                course = self.course.search_course(course_id)
+                self.teacher.assign_course(teacher,course)
+                
+            case 4:
+                print("------ REMOVE TEACHER ------")
+                id = int(input("Enter TEACHER ID: "))
+                self.teacher.remove_teacher(id)
+
+
 
     def course_management(self):
         print("1. ADD COURSE")
-        print("2. ENROLL STUDENT")
-        # option = int(input("Enter you choice.."))
-        #         match option:
-        #             case 1:
-        # sub_id = int(input("Enter Course ID: "))
-        #                 sub_name = input("Enter Subject Name: ")
-        #                 course = Course(id, sub_id, sub_name)
-        #                 self.course.add_courses(course)
+        print("2. REMOVE COURSE")
+        print("3. DISPLAY COURSE")
+        print("4. SEARCH COURSE")
+        
+        option = int(input("Enter you choice.."))
+        match option:
+            case 1:
+                print("------ ADD COURSE ------")
+                sub_id = int(input("Enter Course ID: "))
+                sub_name = input("Enter Subject Name: ")
+                duration = input("Enter Duration in months: ")
+                c = Course(sub_id, sub_name, duration)
+                self.course.add_courses(c)
+            case 2: 
+                print("------ REMOVE COURSE ------")
+                sub_id = int(input("Enter Course ID: "))
+                self.course.remove_course(sub_id)
+                
+            case 3:
+                # print("------ DISPLAY COURSE ------")
+                self.course.display_courses()
+                
+            case 4:
+                print("------ SEARCH COURSE ------")
+                c_id = int(input("Enter ID: "))
+                a = self.course.search_course(id)
+                a.display_courses()
+            
 
     def fee_management(self):
-        print("1. PAY FEES")
+        print("1. FEE REPORT")
         print("2. DUE FEES")
-        print("3. FEE REPORT")
+        print("3. PAY FEES")
+        option = int(input("Enter you choice.."))
+        match option:
+            case 1:
+                print("------ FEE REPORT ------")
+                id = int(input("Enter Student ID: "))
+                
+            case 2:
+                print("------ DUE FEES ------")
+            case 3:
+                print("------ PAY FEES ------")
+                print("------  ------")
+                
 
-    def attendence(self):
-        print("1. MARK ATTENDENCE")
-        print("2. ATTENDENCE REPORT")
+                
+
+                
+    def attendance(self):
+        print("1. MARK ATTENDANCE")
+        print("2. ATTENDANCE REPORT")
+        option = int(input("Enter you choice.."))
+        match option:
+            case 1:
+                print("------  ------")
+                id = int(input("Enter Student/ Teacher/ Staff ID: "))
+                attend = input("Enter a/b for Abesnt or Present")
+                if attend == "a":
+                    print("Absent")
+                elif attend == "p":
+                    print("Present")
+                else:
+                    print("Invalid")
+                
+            case 2:
+                print("------  ------")
+                id = int(input("Enter Student/ Teacher/ Staff ID: "))           
 
     def results(self):
         print("1. ADD MARKS")
         print("2. CALCULATE PERCENTAGE")
         print("3. GRADE ")
+        option = int(input("Enter you choice.."))
+        match option:
+            case 1:
+                id = int(input("Enter Student ID: "))
+                sub_id = int(input("Enter Course ID"))
 
-    def reports(self):
-        print("1. TOTAL STUDENTS")
-        print("2. AVERAGE ATTENDENCE")
-        print("3. TOPPER")
-        print("4. FEE PENDING")
+                t_marks = int(input("Enter Maximum Marks: "))
+                marks_scored = int(input("Enter Scored Marks"))
+
+
+                
+                
+
+    def notifications(self):
+        pass
+        
         
 
         

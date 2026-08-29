@@ -9,7 +9,7 @@ class TeacherService:
        if teach is not None:
            DataBase.delete_teacher(teach)
        
-    def display_teacher():
+    def display_teacher(self):
         for teacher in DataBase.get_teacher():
             teacher.display_teacher()
 
@@ -20,6 +20,9 @@ class TeacherService:
                 return teacher
         return None
 
+    def assign_course(self, teacher, course):
+        teacher.set_course(course)
+        print("Course Assigned Successfully!")
 
 
 

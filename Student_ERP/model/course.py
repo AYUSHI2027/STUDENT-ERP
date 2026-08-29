@@ -1,8 +1,10 @@
+
 class Course:
     def __init__(self, c_id, name, duration):
         self.__id = c_id
         self.__name = name
         self.__duration = duration
+        # self.__fees = fees
 
     def get_id(self):
         return self.__id
@@ -18,6 +20,9 @@ class Course:
         return self.__duration
     def get_duration(self, duration):
         self.__duration = duration
+
+    def get_fees(self):
+        return self.__fees
 
     def display_details(self):
         print("COURSE_ID: ", self.__id)

@@ -1,23 +1,23 @@
 from abc import ABC, abstractmethod
 class Person(ABC):
     def __init__(self, id, name, age):
-        self.__id = id
-        self.__name = name
-        self.__age = age
+        self._id = id
+        self._name = name
+        self._age = age
 
 
     def get_id(self):
-        return self.__id
+        return self._id
 
     def get_name(self):
-        return self.__name
+        return self._name
     def set_name(self, name):
-        self.__name = name
+        self._name = name
 
     def get_age(self):
-        return self.__age
+        return self._age
     def set_age(self,age):
-        self.__age = age
+        self._age = age
 
     
 
