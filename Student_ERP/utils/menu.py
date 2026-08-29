@@ -20,10 +20,10 @@ class Menu:
         self.student = StudentService()
         self.teacher = TeacherService()
         self.course = CourseService()
-        self.fees = FeesService
-        self.attendance = AttendanceService
-        self.notification = NotificationService
-        self.result = ResultService
+        self.fees = FeesService()
+        self.attendance = AttendanceService()
+        self.notification = NotificationService()
+        self.result = ResultService()
         
     def main_menu(self):
         while True:
@@ -168,7 +168,8 @@ class Menu:
                 sub_id = int(input("Enter Course ID: "))
                 sub_name = input("Enter Subject Name: ")
                 duration = input("Enter Duration in months: ")
-                c = Course(sub_id, sub_name, duration)
+                fees = float(input("Enter Fees: "))
+                c = Course(sub_id, sub_name, duration,fees)
                 self.course.add_courses(c)
             case 2: 
                 print("------ REMOVE COURSE ------")
@@ -187,33 +188,35 @@ class Menu:
             
 
     def fee_management(self):
-        print("1. FEE REPORT")
-        print("2. DUE FEES")
-        print("3. PAY FEES")
+        stud_id = int(input("Enter Studend ID: "))
+        student = self.student.search_student(stud_id)
+        if student is None:
+            print("Student Not Found! ")
+            return
+        
+
+        print("1. PAY FEES")
+        print("2. FEE REPORT")
         option = int(input("Enter you choice.."))
         match option:
             case 1:
-                print("------ FEE REPORT ------")
-                id = int(input("Enter Student ID: "))
-                
-            case 2:
-                print("------ DUE FEES ------")
-            case 3:
                 print("------ PAY FEES ------")
-                print("------  ------")
-                
+                amount = float(input("Enter Amount: "))
+                self.fees.pay_fees(student, amount)
+            case 2:
+                self.fees.show_details(student)
 
-                
-
-                
     def attendance(self):
+        stud_id = int(input("Enter Studend ID: "))
+        student = self.student.search_student(stud_id)
+        if student is None:
+            print("Student Not Found! ")
+            return
         print("1. MARK ATTENDANCE")
         print("2. ATTENDANCE REPORT")
         option = int(input("Enter you choice.."))
         match option:
             case 1:
-                print("------  ------")
-                id = int(input("Enter Student/ Teacher/ Staff ID: "))
                 attend = input("Enter a/b for Abesnt or Present")
                 if attend == "a":
                     print("Absent")
@@ -223,10 +226,15 @@ class Menu:
                     print("Invalid")
                 
             case 2:
-                print("------  ------")
+                self.attendance_service.
                 id = int(input("Enter Student/ Teacher/ Staff ID: "))           
 
     def results(self):
+        stud_id = int(input("Enter Student ID: "))
+        student = self.student.search_student(stud_id)
+        if student is None:
+            print("Student Not Found! ")
+            return
         print("1. ADD MARKS")
         print("2. CALCULATE PERCENTAGE")
         print("3. GRADE ")

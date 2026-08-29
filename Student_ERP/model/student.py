@@ -25,9 +25,9 @@ class Student(Person):
         self.__course.append(course)
 
         if self.__fees is None:
-            self.__fees = Fees(course.get_fee())
+            self.__fees = Fees(course.get_fees())
         else:
-            self.__fees.add_fees(course.get_fee())
+            self.__fees.add_fees(course.get_fees())
 
     def get_fee(self):
         return self.__fees

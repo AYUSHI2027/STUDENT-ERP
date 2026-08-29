@@ -19,8 +19,7 @@ class Fees:
     def display_details(self):
         print("Total Fees: ", self.total_fees)
         print("Fees Paid: ", self.paid_fees)
-        d = self.due_fees
-        print("Due Fees: ", d)
+        print("Due Fees: ", self.due_fees())
 
     def get_total_fees(self):
         return self.total_fees
