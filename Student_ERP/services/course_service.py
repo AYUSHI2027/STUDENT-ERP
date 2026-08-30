@@ -5,7 +5,7 @@ class CourseService:
         
 
     def remove_course(self, id):
-       subject = self.search_student(id) 
+       subject = self.search_course(id) 
        if subject is not None:
            DataBase.delete_courses(subject)
        

@@ -1,4 +1,4 @@
-class Fees:
+class Cost:
     def __init__(self, total_fees):
         self.total_fees = total_fees
         self.paid_fees = 0
@@ -11,6 +11,7 @@ class Fees:
         else:
             print("NO VALID AMOUNT")
         
+
    
     def due_fees(self):
         due = self.total_fees - self.paid_fees
@@ -25,6 +26,9 @@ class Fees:
         return self.total_fees
 
     def add_fees(self, amount):
+        self.total_fees += amount
+
+    def add_salary(self,amount):
         self.total_fees += amount
         
         

@@ -20,7 +20,7 @@ class Result:
         elif percent >= 60 and percent <75:
             return "Grade C"
         elif percent >= 45 and percent <60:
-                    return "Grade D"
+            return "Grade D"
         else:
             return "Fail"
 
@@ -33,10 +33,10 @@ class Result:
         length = len(self.__subject)
         
 
-        p = self.percentage
-        g = self.grade
+        p = self.percentage()
+        g = self.grade()
 
-        print("Maximum Marks: ", len * 100)
+        print("Maximum Marks: ", length * 100)
         print("Marks Obtained: ", total)
         print("Percentage: ", p)
         print("Grade: ", g)

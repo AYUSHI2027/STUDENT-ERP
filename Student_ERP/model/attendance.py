@@ -10,11 +10,12 @@ class Attendance:
         total = self.__present + self.__absent
         percent = (self.__present / total) * 100  
         return percent
+    
     def display_details(self):
         print("Total Present: ", self.__present)
         print("Total Absent: ", self.__absent)
         print("Total working days: ", self.__present + self.__absent)
-        p = self.attendance_percentage
-        print("Total Percentage: ", p)
+        p = self.attendance_percentage()
+        print("Total Percentage: ", p,"%")
          
     

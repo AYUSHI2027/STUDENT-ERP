@@ -1,7 +1,7 @@
 from model.person import Person
 from model.attendance import Attendance
 from model.result import Result
-from model.fees import Fees
+from model.cost import Cost
 class Student(Person):
     def __init__(self, id, name, age, standard): 
         super().__init__(id, name, age)
@@ -25,7 +25,7 @@ class Student(Person):
         self.__course.append(course)
 
         if self.__fees is None:
-            self.__fees = Fees(course.get_fees())
+            self.__fees = Cost(course.get_fees())
         else:
             self.__fees.add_fees(course.get_fees())
 

@@ -22,10 +22,13 @@ class StudentService:
 
     def update_student(self, student_id, new_student):
         old_student = self.search_student(student_id)
-        DataBase.update_student(student_id, new_student, old_student)
+        DataBase.update_student(new_student, old_student)
 
     def assign_course(self, student, course):
         student.set_course(course)
+        for teacher in DataBase.get_teacher():
+            if course in teacher.get_course():
+                teacher.calculate_salary()
         print("Course Assigned Successfully!")
 
         
